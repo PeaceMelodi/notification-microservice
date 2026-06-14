@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # NestJS App
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: notification-service
+    ports:
+      - '3000:3000'
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - PORT=3000
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # Redis (local container)
+  redis:
+    image: redis:7-alpine
+    container_name: notification-redis
+    ports:
+      - '6379:6379'
+    restart: unless-stopped
